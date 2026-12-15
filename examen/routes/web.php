@@ -14,5 +14,5 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::resource('autos', AutoController::class)->only(['index', 'create', 'store']);
+    Route::resource('autos', AutoController::class)->only(['index', 'create', 'store', 'edit', 'update']);
 });

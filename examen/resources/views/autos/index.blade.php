@@ -30,6 +30,15 @@
                 <td>{{ $auto->precio }}</td>
                 <td>{{ $auto->trasmision }}</td>
                 <td>{{ ucfirst($auto->estado) }}</td>
+                <td>
+                    <a href="{{ route('autos.edit', $auto) }}" class="btn btn-warning">Editar</a>
+                    <form method="POST" action="{{ route('autos.destroy', $auto) }}" class="inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de eliminar este auto?')">Eliminar
+                        </button>
+                    </form>
 
             </tr>
         @empty

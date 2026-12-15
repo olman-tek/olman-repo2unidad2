@@ -41,4 +41,19 @@ class AutoController extends Controller
 
         return redirect()->route('autos.index')->with('success', 'Auto creado correctamente.');
     }
+
+        public function edit(Auto $auto)
+    {
+        return view('autos.edit', compact('auto'));
+    }
+
+    public function update(Request $request, Auto $auto)
+    {
+        $datos = $request->validate($this->reglas($auto));
+
+        $auto->update($datos);
+
+        return redirect()->route('autos.index')->with('success', 'Auto actualizado correctamente.');
+    }
 }
+
