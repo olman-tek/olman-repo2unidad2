@@ -55,5 +55,12 @@ class AutoController extends Controller
 
         return redirect()->route('autos.index')->with('success', 'Auto actualizado correctamente.');
     }
+
+    public function destroy(Auto $auto)
+    {
+        $auto->delete();
+
+        return redirect()->route('autos.index')->with('success', 'Auto eliminado correctamente.');
+    }
 }
 

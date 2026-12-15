@@ -20,25 +20,18 @@
 <input type="number" step="0.01" id="precio" name="precio" value="{{ old('precio', $auto?->precio) }}">
 @error('precio') <div class="msg">{{ $message }}</div> @enderror
 
-<label for
-="trasmision">Transmisión</label>
+<label for="trasmision">Transmisión</label>
 <select id="trasmision" name="trasmision">
-    <option value="">-- Seleccione --</option>
-    @foreach (\App\Models\Auto::trasmisiones() as $trasmision)
-        <option value="{{ $trasmision }}" @selected(old('trasmision', $auto?->trasmision) === $trasmision)>
-            {{ ucfirst($trasmision) }}
-        </option>
-    @endforeach
+    <option value="">Seleccione</option>
+    <option value="manual" {{ old('trasmision', $auto?->trasmision) === 'manual' ? 'selected' : '' }}>Manual</option>
+    <option value="automatico" {{ old('trasmision', $auto?->trasmision) === 'automatico' ? 'selected' : '' }}>Automático</option>
 </select>
-@error('trasmision') <div class="msg">{{ $message }}</div> @enderror
+@error('trasmision') <div class="msg">{{ $message }}</div> @enderror    
 
 <label for="estado">Estado</label>
 <select id="estado" name="estado">
-    <option value="">-- Seleccione --</option>
-    @foreach (\App\Models\Auto::estados() as $estado)
-        <option value="{{ $estado }}" @selected(old('estado', $auto?->estado) === $estado)>
-            {{ ucfirst($estado) }}
-        </option>
-    @endforeach
+    <option value="">Seleccione</option>
+    <option value="disponible" {{ old('estado', $auto?->estado) === 'disponible' ? 'selected' : '' }}>Disponible</option>
+    <option value="vendido" {{ old('estado', $auto?->estado) === 'vendido' ? 'selected' : '' }}>Vendido</option>
 </select>
 @error('estado') <div class="msg">{{ $message }}</div> @enderror
