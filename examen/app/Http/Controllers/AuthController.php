@@ -15,18 +15,18 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $datos = $request->validate([
-            'name'  => ['required', 'string'],
+            'usuario'  => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt(['name' => $datos['name'], 'password' => $datos['password']])) {
+        if (Auth::attempt(['name' => $datos['usuario'], 'password' => $datos['password']])) {
             $request->session()->regenerate();
             return redirect()->route('autos.index');
         }
 
         return back()
             ->withErrors(['credenciales' => 'Usuario o contraseña incorrectos.'])
-            ->onlyInput('name');
+            ->onlyInput('usuario');
     }
 
     public function logout(Request $request)

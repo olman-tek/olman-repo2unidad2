@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AutoController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/equipos');
+Route::redirect('/', '/autos');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -13,7 +14,5 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/autos', function () {
-        return view('autos.index');
-    })->name('autos.index');
+    Route::resource('autos', AutoController::class)->only(['index']);
 });

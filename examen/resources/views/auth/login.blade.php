@@ -11,9 +11,9 @@
     <form method="POST" action="{{ route('login.post') }}">
         @csrf
 
-        <label for="name">Usuario</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}">
-        @error('name') <div class="msg">{{ $message }}</div> @enderror
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" value="{{ old('usuario') }}">
+        @error('usuario') <div class="msg">{{ $message }}</div> @enderror
 
         <label for="password">Contraseña</label>
         <input type="password" id="password" name="password">

@@ -13,15 +13,14 @@ return new class extends Migration
     {
         Schema::create('autos', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo');
-            $table->string('marca');
-            $table->string('modelo');
+            $table->string('codigo', 20)->unique();
+            $table->string('marca', 50);
+            $table->string('modelo', 100);
             $table->integer('anio');
             $table->decimal('precio', 10, 2);
-            $table->string('trasmision');
-            $table->string('estado');
+            $table->string('trasmision')->comment('manual o automatico');
+            $table->enum('estado', ['disponible', 'vendido'])->default('disponible');
             $table->timestamps();
-
         });
     }
 
@@ -30,3 +29,4 @@ return new class extends Migration
         Schema::dropIfExists('autos');
     }
 };
+

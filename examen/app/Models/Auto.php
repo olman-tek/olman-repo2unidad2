@@ -27,3 +27,4 @@ class Auto extends Model
         'precio' => 'decimal:2',
     ];
 }
+
